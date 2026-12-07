@@ -10,14 +10,14 @@ async function main() {
 
   // Suscribirse al topic
   await kafka.consumer.subscribe(
-    "test-topic",
+    "orders",
     async (message) => {
       console.log("Mensaje recibido:", message);
     }
   );
 
   // Publicar mensaje
-  await kafka.producer.publish("test-topic", {
+  await kafka.producer.publish("orders", {
     id: 1,
     message: "Hola desde Kafka!"
   });
