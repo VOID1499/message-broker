@@ -1,5 +1,5 @@
 import { envs } from "../../config/envs";
-import { MessageBroker ,MessageConsumer, MessageProducer } from "../../interfaces";
+import { MessageProducer , MessageConsumer , MessageBroker } from "../../interfaces/broker";
 import { KafkaConsumer } from "./kafkaConsumer";
 import { KafkaProducer } from "./kafkaProducer";
 import { Kafka } from "kafkajs";

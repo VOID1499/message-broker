@@ -1,5 +1,5 @@
 import type { Consumer } from "kafkajs";
-import { MessageConsumer } from "../../interfaces";
+import type { MessageConsumer, MessageHandler, MessageType } from "../../interfaces/broker";
 
 export class KafkaConsumer implements MessageConsumer {
 
@@ -15,7 +15,7 @@ export class KafkaConsumer implements MessageConsumer {
 
   async subscribe<T>(
     topic: string,
-    handler: (message: T) => Promise<void>
+    handler: MessageHandler<T>
   ): Promise<void> {
 
     await this.consumer.subscribe({
@@ -30,11 +30,10 @@ export class KafkaConsumer implements MessageConsumer {
 
         const data = JSON.parse(
           message.value.toString()
-        ) as T;
+        ) as MessageType<T>;
 
         await handler(data);
       }
     });
   }
 }
-
