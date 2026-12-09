@@ -8,6 +8,7 @@ export class KafkaProducer implements MessageProducer {
 
   async connect(): Promise<void> {
     await this.producer.connect();
+    console.log("producer conectado")
   }
 
   async disconnect(): Promise<void> {

@@ -7,6 +7,7 @@ export class KafkaConsumer implements MessageConsumer {
 
   async connect(): Promise<void> {
     await this.consumer.connect();
+    console.log("consumer conectado")
   }
 
   async disconnect(): Promise<void> {

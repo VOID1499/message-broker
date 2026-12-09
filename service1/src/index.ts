@@ -1,4 +1,6 @@
 import { KafkaBroker } from "./message-broker/kafka/kafkaBroker";
+import { KafkaTopic } from "./events/types/kafka-topics.type";
+import { OrderEvents } from "./events/orders-event.enum";
 
 const kafka = new KafkaBroker();
 
@@ -17,9 +19,14 @@ async function main() {
   );
 
   // Publicar mensaje
-  await kafka.producer.publish("orders", {
-    id: 1,
-    message: "Hola desde Kafka!"
+  await kafka.producer.publish({
+    headers:{"":""},
+    topic:"OrdersEvents",
+    event:OrderEvents.CREATED,
+    message:{
+      id:1,
+      user_id:1
+    }
   });
 
 }
