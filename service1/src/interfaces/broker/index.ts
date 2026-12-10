@@ -1,3 +1,3 @@
-export * from "./publish.interface"
-export * from "./subscription.interface"
-export * from "./messageBroker.interface"
+export *  from "./messageBroker.interface.js"
+export * from "./publish.interface.js"
+export * from "./subscription.interface.js"

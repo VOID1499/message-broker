@@ -1,6 +1,6 @@
-import { KafkaBroker } from "./message-broker/kafka/kafkaBroker";
-import { KafkaTopic } from "./events/types/kafka-topics.type";
-import { OrderEvents } from "./events/orders-event.enum";
+import { KafkaBroker } from "./message-broker/kafka/kafkaBroker.js";
+import { type KafkaTopic } from "./events/types/kafka-topics.type.js";
+import { OrderEvents } from "./events/orders-event.enum.js";
 
 const kafka = new KafkaBroker();
 
@@ -10,10 +10,8 @@ async function main() {
   await kafka.producer.connect();
   await kafka.consumer.connect();
 
-  // Suscribirse al topic
-  await kafka.consumer.subscribe(
-    "orders",
-    async (message) => {
+  // Suscribirse al topic 
+  await kafka.consumer.subscribe("OrdersEvents",async (message) => {
       console.log("Mensaje recibido:", message);
     }
   );

@@ -1,5 +1,5 @@
 import type { Consumer } from "kafkajs";
-import type { MessageConsumer, MessageHandler, MessageType } from "../../interfaces/broker";
+import { type MessageHandler , type MessageType, type MessageConsumer } from "../../interfaces/broker/index.js";
 
 export class KafkaConsumer implements MessageConsumer {
 
@@ -24,15 +24,19 @@ export class KafkaConsumer implements MessageConsumer {
       fromBeginning: false
     });
 
+    //objeto real que expone kafkajs
     await this.consumer.run({
       eachMessage: async ({ message }) => {
 
+        //objeto de kafka
+        //console.log(message)
         if (!message.value) return;
 
         const data = JSON.parse(
           message.value.toString()
         ) as MessageType<T>;
 
+        //funcion handler
         await handler(data);
       }
     });

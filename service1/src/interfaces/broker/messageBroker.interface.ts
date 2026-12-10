@@ -1,5 +1,5 @@
-import { PublishType } from "./publish.interface";
-import { MessageHandler } from "./subscription.interface";
+import { type PublishType } from "./publish.interface.js";
+import { type MessageHandler } from "./subscription.interface.js";
 
 export interface MessageProducer {
   connect(): Promise<void>;

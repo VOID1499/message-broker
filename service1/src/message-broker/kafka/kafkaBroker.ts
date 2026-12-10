@@ -1,7 +1,7 @@
-import { envs } from "../../config/envs";
-import { MessageProducer , MessageConsumer , MessageBroker } from "../../interfaces/broker";
-import { KafkaConsumer } from "./kafkaConsumer";
-import { KafkaProducer } from "./kafkaProducer";
+import { envs } from "../../config/envs.js";
+import type { MessageBroker , MessageConsumer,MessageProducer } from "../../interfaces/broker/messageBroker.interface.js";
+import { KafkaConsumer } from "./kafkaConsumer.js";
+import { KafkaProducer } from "./kafkaProducer.js";
 import { Kafka, logLevel } from "kafkajs";
 
 

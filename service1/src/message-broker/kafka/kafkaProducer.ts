@@ -1,7 +1,6 @@
 import type { Producer } from "kafkajs";
-import type { MessageProducer } from "../../interfaces/broker";
-import type { PublishType } from "../../interfaces/broker";
-
+import { type MessageProducer } from "../../interfaces/broker/messageBroker.interface.js";
+import { type PublishType } from "../../interfaces/broker/publish.interface.js";
 export class KafkaProducer implements MessageProducer {
 
   constructor(private readonly producer: Producer) {}
@@ -20,11 +19,14 @@ export class KafkaProducer implements MessageProducer {
       await this.producer.send({
         topic: data.topic,
         messages: [
-          {
-            key: data.event,
-            value: JSON.stringify(data.message),
-            headers: data.headers
-          }
+            {
+              key: data.event,
+              value: JSON.stringify({
+                event: data.event,
+                data: data.message
+              }),
+              headers: data.headers
+            }
         ]
       });
 
